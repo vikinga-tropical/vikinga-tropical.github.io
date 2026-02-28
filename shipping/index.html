@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Precio</title>
+<style>
+    body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: #f2f2f2;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 400px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .result-label {
+        font-size: 14px;
+        text-align: center;
+    }
+
+    .result {
+        font-size: 32px;
+        text-align: center;
+    }
+
+    label {
+        font-size: 14px;
+    }
+
+    input {
+        padding: 10px;
+        font-size: 16px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div>
+        <div class="result-label">Costo ($)</div>
+        <div class="result" id="resultado">0.00</div>
+    </div>
+
+    <div>
+        <label for="distancia">Distancia (km)</label>
+        <input type="number" step="any" id="distancia" oninput="calcular()">
+    </div>
+
+    <div>
+        <label for="entregas">No. de entregas</label>
+        <input type="number" step="1" id="entregas" oninput="calcular()">
+    </div>
+
+    <div>
+        <label for="cajas">No. de cajas</label>
+        <input type="number" step="1" id="cajas" oninput="calcular()">
+    </div>
+</div>
+
+<script>
+function calcular() {
+    const d = parseFloat(document.getElementById("distancia").value) || 0;
+    const e = parseFloat(document.getElementById("entregas").value) || 0;
+    const c = parseFloat(document.getElementById("cajas").value) || 0;
+
+    const precio =
+        93.1958571 * Math.log(d + 23.06079459) +
+        e * 52.08871852 +
+        c * 2.16587897;
+
+    document.getElementById("resultado").innerText = precio.toFixed(2);
+}
+</script>
+
+</body>
+</html>
